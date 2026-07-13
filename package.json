@@ -1,0 +1,22 @@
+{
+  "name": "update-route53",
+  "module": "src/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build src/index.js --outfile dist/index.js --target node --format cjs --minify",
+    "package": "cd dist && zip -r ../dist.zip *",
+    "aws:update": "aws lambda update-function-code --function-name update-route53 --zip-file 'fileb://dist.zip' --publish --no-cli-pager"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.162",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ec2": "^3.1085.0",
+    "@aws-sdk/client-route-53": "^3.1085.0"
+  }
+}
